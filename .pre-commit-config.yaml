@@ -18,13 +18,13 @@ repos:
         args: ["--fix"]
 
   - repo: "https://github.com/psf/black-pre-commit-mirror"
-    rev: "a5439e9af2ff9371297bb1a76a01b8ad17989b88"  # frozen: 26.10.1
+    rev: "0982bca89b7560234c1b1ff8f3144ef4165c232c"  # frozen: 26.12.0
     hooks:
       - id: "black"
         language_version: "python3.11"
 
   - repo: "https://github.com/zizmorcore/zizmor-pre-commit"
-    rev: "06a39750ec31860bb44f2acf67182c40016cd1e7"  # frozen: v1.32.0
+    rev: "c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8"  # frozen: v1.33.1
     hooks:
       - id: "zizmor"
         args: ["--pedantic", "--no-progress"]
