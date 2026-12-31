@@ -322,7 +322,8 @@ class CurrencyConverter:
         :param str currency: The currency to convert from.
         :param str new_currency: The currency to convert to.
         :param datetime.date date: Use the conversion rate of this date. If this
-            is not given, the most recent rate is used.
+            is not given, the most recent date with rates for both currencies
+            is used.
 
         :return: The value of `amount` in `new_currency`.
         :rtype: float
@@ -342,7 +343,9 @@ class CurrencyConverter:
                 raise ValueError(f"{c} is not a supported currency")
 
         if date is None:
-            date = self.bounds[currency].last_date
+            date = min(
+                self.bounds[currency].last_date, self.bounds[new_currency].last_date
+            )
         else:
             try:
                 date = date.date()  # fallback if input was a datetime object
