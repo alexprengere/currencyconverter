@@ -106,7 +106,7 @@ def main():
     if args.date is not None:
         date = parse_date(args.date)
     else:
-        date = c.bounds[args.currency].last_date
+        date = min(c.bounds[args.currency].last_date, c.bounds[args.to].last_date)
 
     new_amount = c.convert(
         amount=args.amount,
