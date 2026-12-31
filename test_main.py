@@ -302,6 +302,20 @@ class TestCustomSource:
         assert c.currencies == SINGLE_DAY_CURRENCIES
 
 
+def test_main_uses_last_common_date(capsys, monkeypatch):
+    from currency_converter.__main__ import main
+
+    c = CurrencyConverter()
+    last_date = min(c.bounds["USD"].last_date, c.bounds["LTL"].last_date)
+    expected = c.convert(100, "USD", "LTL", date=last_date)
+
+    monkeypatch.setattr("sys.argv", ["currency_converter", "100", "USD", "--to", "LTL"])
+    main()
+
+    out = capsys.readouterr().out
+    assert out == f"100.000 USD = {expected:,.3f} LTL on {last_date}\n"
+
+
 class TestS3:
     def test_S3_currency_file_required(self):
         with pytest.raises(TypeError):
