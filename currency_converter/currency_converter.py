@@ -344,7 +344,8 @@ class CurrencyConverter:
 
         if date is None:
             date = min(
-                self.bounds[currency].last_date, self.bounds[new_currency].last_date
+                self.bounds[currency].last_date,
+                self.bounds[new_currency].last_date,
             )
         else:
             try:
